@@ -5,7 +5,7 @@ import { Mission } from '../models/mission';
 
 @Injectable({ providedIn: 'root' })
 export class SpacexapiService {
-  private readonly BASE_URL = '/v3/launches';
+  private readonly BASE_URL = 'https://api.spacexdata.com/v3/launches';
   private readonly headers = new HttpHeaders({ 'Cache-Control': 'no-cache' });
 
   constructor(private http: HttpClient) {}
