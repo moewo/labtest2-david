@@ -1,53 +1,56 @@
 <div class="filter-wrapper">
   <div class="sidebar">
-    <h3>Launch Date</h3>
+    <h3>Filter by Launch Year</h3>
     <div class="year-grid">
-      <button
-        mat-raised-button
-        *ngFor="let year of years"
-        [color]="selectedYear === year ? 'accent' : ''"
-        (click)="filterByYear(year)"
-      >
-        {{ year }}
-      </button>
+      @for (year of years; track year) {
+        <button
+          mat-raised-button
+          [color]="yearControl.value === year ? 'accent' : ''"
+          (click)="yearControl.setValue(year)"
+        >
+          {{ year }}
+        </button>
+      }
     </div>
   </div>
 
   <div class="results">
-    <div *ngIf="loading" class="center">
-      <mat-spinner></mat-spinner>
-    </div>
+    @if (loading()) {
+      <div class="center">
+        <mat-spinner></mat-spinner>
+      </div>
+    }
 
-    <p *ngIf="!loading && missions.length === 0 && !error">
-      No missions found for {{ selectedYear }}.
-    </p>
+    @if (!loading() && missions().length === 0 && !error()) {
+      <p>No missions found for {{ yearControl.value }}.</p>
+    }
 
-    <p *ngIf="error" class="error-text">Failed to load. Try again.</p>
+    @if (error()) {
+      <p class="error-text">Failed to load. Try again.</p>
+    }
 
     <div class="mission-grid">
-      <mat-card
-        *ngFor="let mission of missions"
-        class="mission-card"
-        (click)="goToDetails(mission.flight_number)"
-      >
-        <img
-          mat-card-image
-          [src]="mission.links.mission_patch_small || 'https://via.placeholder.com/200'"
-          [alt]="mission.mission_name"
-        />
-        <mat-card-content>
-          <h3>{{ mission.mission_name }} #{{ mission.flight_number }}</h3>
-          <p><strong>Launch Year:</strong> {{ mission.launch_year }}</p>
-          <p>
-            <strong>Successful Launch:</strong>
-            {{
-              mission.launch_success !== null
-                ? (mission.launch_success ? 'Yes' : 'No')
-                : 'No Data'
-            }}
-          </p>
-        </mat-card-content>
-      </mat-card>
+      @for (mission of missions(); track mission.flight_number) {
+        <mat-card class="mission-card" (click)="goToDetails(mission.flight_number)">
+          <img
+            mat-card-image
+            [src]="mission.links.mission_patch_small || 'https://placehold.co/200'"
+            [alt]="mission.mission_name"
+          />
+          <mat-card-content>
+            <h3>{{ mission.mission_name }} #{{ mission.flight_number }}</h3>
+            <p><strong>Launch Year:</strong> {{ mission.launch_year }}</p>
+            <p>
+              <strong>Successful Launch:</strong>
+              @switch (mission.launch_success) {
+                @case (true) { Yes }
+                @case (false) { No }
+                @default { No Data }
+              }
+            </p>
+          </mat-card-content>
+        </mat-card>
+      }
     </div>
   </div>
 </div>

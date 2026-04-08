@@ -1,5 +1,6 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { FormControl } from '@angular/forms';
 import { Mission } from '../models/mission';
 import { SpacexapiService } from '../network/spacexapi.service';
 
@@ -14,10 +15,11 @@ export class MissionfilterComponent implements OnInit {
     '2006','2007','2008','2009','2010','2011','2012','2013',
     '2014','2015','2016','2017','2018','2019','2020','2021','2022',
   ];
-  selectedYear = '2020';
-  missions: Mission[] = [];
-  loading = false;
-  error = false;
+
+  yearControl = new FormControl('2020');
+  missions = signal<Mission[]>([]);
+  loading = signal(false);
+  error = signal(false);
 
   constructor(
     private spaceXService: SpacexapiService,
@@ -26,23 +28,26 @@ export class MissionfilterComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.filterByYear(this.selectedYear);
+    this.filterByYear(this.yearControl.value!);
+
+    this.yearControl.valueChanges.subscribe((year) => {
+      if (year) this.filterByYear(year);
+    });
   }
 
   filterByYear(year: string): void {
-    this.selectedYear = year;
-    this.loading = true;
-    this.error = false;
-    this.missions = [];
+    this.loading.set(true);
+    this.error.set(false);
+    this.missions.set([]);
     this.spaceXService.getLaunchesByYear(year).subscribe({
       next: (data) => {
-        this.missions = data;
-        this.loading = false;
+        this.missions.set(data);
+        this.loading.set(false);
         this.cdr.detectChanges();
       },
       error: () => {
-        this.error = true;
-        this.loading = false;
+        this.error.set(true);
+        this.loading.set(false);
         this.cdr.detectChanges();
       },
     });

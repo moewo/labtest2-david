@@ -1,77 +1,84 @@
-<div *ngIf="loading" class="center">
-  <mat-spinner></mat-spinner>
-</div>
+@if (loading()) {
+  <div class="center">
+    <mat-spinner></mat-spinner>
+  </div>
+}
 
-<div *ngIf="error" class="center">
-  <p>Could not load mission details.</p>
-  <button mat-raised-button color="primary" (click)="goBack()">Go Back</button>
-</div>
+@if (error()) {
+  <div class="center">
+    <p>Could not load mission details.</p>
+    <button mat-raised-button color="primary" (click)="goBack()">Go Back</button>
+  </div>
+}
 
-<div *ngIf="!loading && mission" class="details-container">
-  <button mat-button color="primary" (click)="goBack()">
-    <mat-icon>arrow_back</mat-icon> Back to Missions
-  </button>
+@if (!loading() && mission()) {
+  <div class="details-container">
+    <button mat-button color="primary" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon> Back to Missions
+    </button>
 
-  <h1 class="page-title">SpaceX Mission Details</h1>
+    <h1 class="page-title">SpaceX Mission Details</h1>
 
-  <mat-card class="details-card">
-    <div class="top-section">
-      <img
-        class="patch-img"
-        [src]="mission.links.mission_patch_small || 'https://placehold.co/200'"
-        [alt]="mission.mission_name"
-      />
+    <mat-card class="details-card">
+      <div class="top-section">
+        <img
+          class="patch-img"
+          [src]="mission()!.links.mission_patch_small || 'https://placehold.co/200'"
+          [alt]="mission()!.mission_name"
+        />
 
-      <div class="info-section">
-        <h2 class="mission-heading">Mission — {{ mission.mission_name }}</h2>
-        <p><strong>Name:</strong> {{ mission.mission_name }}</p>
-        <p><strong>Launch Year:</strong> {{ mission.launch_year }}</p>
+        <div class="info-section">
+          <h2 class="mission-heading">Mission — {{ mission()!.mission_name }}</h2>
+          <p><strong>Name:</strong> {{ mission()!.mission_name }}</p>
+          <p><strong>Launch Year:</strong> {{ mission()!.launch_year }}</p>
 
-        <h3 class="section-heading">Rocket</h3>
-        <p><strong>Name:</strong> {{ mission.rocket.rocket_name }}</p>
-        <p><strong>Type:</strong> {{ mission.rocket.rocket_type }}</p>
+          <h3 class="section-heading">Rocket</h3>
+          <p><strong>Name:</strong> {{ mission()!.rocket.rocket_name }}</p>
+          <p><strong>Type:</strong> {{ mission()!.rocket.rocket_type }}</p>
 
-        <h3 class="section-heading">Launch Site</h3>
-        <p><strong>Name:</strong> {{ mission.launch_site?.site_name_long }}</p>
+          <h3 class="section-heading">Launch Site</h3>
+          <p><strong>Name:</strong> {{ mission()!.launch_site?.site_name_long }}</p>
+
+          <h3 class="section-heading">Launch Status</h3>
+          @switch (mission()!.launch_success) {
+            @case (true) {
+              <span class="badge success">Successful</span>
+            }
+            @case (false) {
+              <span class="badge failure">Failed</span>
+            }
+            @default {
+              <span class="badge unknown">Unknown</span>
+            }
+          }
+        </div>
       </div>
-    </div>
 
-    <mat-divider></mat-divider>
+      <mat-divider></mat-divider>
 
-    <mat-card-content>
-      <h3 class="section-heading">Launch Details</h3>
-      <p>{{ mission.details || 'No details available for this mission.' }}</p>
+      <mat-card-content>
+        <h3 class="section-heading">Launch Details</h3>
+        <p>{{ mission()!.details || 'No details available for this mission.' }}</p>
 
-      <h3 class="section-heading">More Info on Launch Details</h3>
-      <div class="links-row">
-        <a
-          *ngIf="mission.links.article_link"
-          [href]="mission.links.article_link"
-          target="_blank"
-          mat-icon-button
-          title="Article"
-        >
-          <mat-icon>article</mat-icon>
-        </a>
-        <a
-          *ngIf="mission.links.wikipedia"
-          [href]="mission.links.wikipedia"
-          target="_blank"
-          mat-icon-button
-          title="Wikipedia"
-        >
-          <mat-icon>public</mat-icon>
-        </a>
-        <a
-          *ngIf="mission.links.video_link"
-          [href]="mission.links.video_link"
-          target="_blank"
-          mat-icon-button
-          title="Video"
-        >
-          <mat-icon>videocam</mat-icon>
-        </a>
-      </div>
-    </mat-card-content>
-  </mat-card>
-</div>
+        <h3 class="section-heading">More Info on Launch Details</h3>
+        <div class="links-row">
+          @if (mission()!.links.article_link) {
+            <a [href]="mission()!.links.article_link" target="_blank" mat-icon-button title="Article">
+              <mat-icon>article</mat-icon>
+            </a>
+          }
+          @if (mission()!.links.wikipedia) {
+            <a [href]="mission()!.links.wikipedia" target="_blank" mat-icon-button title="Wikipedia">
+              <mat-icon>public</mat-icon>
+            </a>
+          }
+          @if (mission()!.links.video_link) {
+            <a [href]="mission()!.links.video_link" target="_blank" mat-icon-button title="Video">
+              <mat-icon>videocam</mat-icon>
+            </a>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+}

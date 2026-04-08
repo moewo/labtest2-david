@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Mission } from '../models/mission';
 import { SpacexapiService } from '../network/spacexapi.service';
@@ -10,9 +10,9 @@ import { SpacexapiService } from '../network/spacexapi.service';
   styleUrls: ['./missiondetails.component.css'],
 })
 export class MissiondetailsComponent implements OnInit {
-  mission: Mission | null = null;
-  loading = true;
-  error = false;
+  mission = signal<Mission | null>(null);
+  loading = signal(true);
+  error = signal(false);
 
   constructor(
     private route: ActivatedRoute,
@@ -25,13 +25,13 @@ export class MissiondetailsComponent implements OnInit {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.spaceXService.getMissionDetails(id).subscribe({
       next: (data) => {
-        this.mission = data;
-        this.loading = false;
+        this.mission.set(data);
+        this.loading.set(false);
         this.cdr.detectChanges();
       },
       error: () => {
-        this.error = true;
-        this.loading = false;
+        this.error.set(true);
+        this.loading.set(false);
         this.cdr.detectChanges();
       },
     });

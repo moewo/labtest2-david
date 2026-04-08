@@ -10,6 +10,11 @@
   margin-bottom: 20px;
 }
 
+.search-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
 .mission-card {
   margin-bottom: 16px;
   cursor: pointer;
