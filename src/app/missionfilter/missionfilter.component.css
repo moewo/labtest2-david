@@ -1,0 +1,48 @@
+.filter-wrapper {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+}
+
+.sidebar {
+  min-width: 180px;
+  background: #f0f0f0;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.year-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.results {
+  flex: 1;
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.mission-card {
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+
+.mission-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.error-text {
+  color: red;
+}

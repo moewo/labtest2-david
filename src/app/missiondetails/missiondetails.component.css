@@ -1,0 +1,58 @@
+.details-container {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 16px 0;
+}
+
+.details-card {
+  background-color: #fff8f0;
+  padding: 24px;
+}
+
+.top-section {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.patch-img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+
+.info-section {
+  flex: 1;
+}
+
+.mission-heading {
+  color: #c0392b;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.section-heading {
+  color: #c0392b;
+  margin-top: 16px;
+}
+
+.links-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 60px;
+  gap: 16px;
+}

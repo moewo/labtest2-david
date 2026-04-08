@@ -1,0 +1,33 @@
+.list-container {
+  max-width: 860px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.mission-card {
+  margin-bottom: 16px;
+  cursor: pointer;
+  background-color: #a8d8ea;
+  transition: box-shadow 0.2s ease;
+}
+
+.mission-card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.error-text {
+  color: red;
+  text-align: center;
+}
